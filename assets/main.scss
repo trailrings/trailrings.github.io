@@ -73,10 +73,10 @@ a:hover { color: $tr-nav-hover; }
   width: 100vw;
   margin-left: calc(50% - 50vw);
   margin-top: -30px;
-  height: 70vh;
-  min-height: 320px;
+  height: 92vh;
+  min-height: 480px;
   background-size: cover;
-  background-position: center 40%;
+  background-position: center 70%; // keep the runner (lower part of the photo) in view
   display: flex;
   align-items: center;
   justify-content: center;
@@ -114,6 +114,14 @@ a:hover { color: $tr-nav-hover; }
 .post-cards {
   list-style: none;
   margin: 0 0 2em;
+  padding: 0;
+
+  > li {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    &::marker { content: none; }
+  }
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 1.5em;
@@ -126,7 +134,8 @@ a:hover { color: $tr-nav-hover; }
   img, .no-image {
     display: block;
     width: 100%;
-    aspect-ratio: unquote("4 / 3");
+    aspect-ratio: unquote("1600 / 609"); // same as the moregallo-ee featured image
+    object-position: center center;
     background-color: darken($tr-beige, 10%);
     object-fit: cover;
     border-radius: 6px;
