@@ -1,7 +1,58 @@
 ---
 ---
 
+// Original trailrings.it palette (Themify customizer settings)
+$tr-beige:        #f5ecda;
+$tr-header:       #2d2a26;
+$tr-nav:          #fcf6a9;
+$tr-nav-hover:    #eb830c;
+$tr-link:         #941616;
+
+$background-color: $tr-beige;
+$brand-color:      $tr-link;
+
 @import "minima";
+
+// ---- Header ----
+.site-header {
+  background-color: $tr-header;
+  border-top: 0;
+  border-bottom: 4px solid $tr-nav-hover;
+}
+
+.site-title,
+.site-title:visited {
+  font-family: "Handlee", cursive;
+  font-size: 1.9rem;
+  font-weight: normal;
+  color: $tr-nav;
+  &:hover { color: $tr-nav-hover; text-decoration: none; }
+}
+
+.site-nav {
+  .page-link {
+    color: $tr-nav;
+    font-weight: 600;
+    &:hover { color: $tr-nav-hover; text-decoration: none; }
+  }
+  .menu-icon > svg path { fill: $tr-nav; }
+  @media (max-width: 600px) {
+    background-color: $tr-header;
+    border-color: $tr-nav-hover;
+  }
+}
+
+// ---- Links & headings ----
+a:hover { color: $tr-nav-hover; }
+
+.post-title, .page-heading, .post-list-heading {
+  color: $tr-header;
+}
+
+.site-footer {
+  border-top: 4px solid $tr-nav-hover;
+  background-color: darken($tr-beige, 6%);
+}
 
 .post-content img {
   display: block;
@@ -14,6 +65,78 @@
   color: #666;
   font-size: 0.9em;
   margin-bottom: 1.5em;
+}
+
+// ---- Home ----
+.hero {
+  // full-bleed inside minima's .wrapper
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-top: -30px;
+  height: 70vh;
+  min-height: 320px;
+  background-size: cover;
+  background-position: center 40%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero-text {
+  color: #fff;
+  font-family: "Handlee", cursive;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8);
+  padding: 0 1em;
+
+  h1 {
+    font-size: 4rem;
+    line-height: 1.1;
+    margin: 0;
+    letter-spacing: 0;
+  }
+  p {
+    font-size: 1.8rem;
+    margin: 0.3em 0 0;
+  }
+  @media (max-width: 600px) {
+    h1 { font-size: 2.4rem; }
+    p { font-size: 1.3rem; }
+  }
+}
+
+.home-intro {
+  text-align: center;
+  font-size: 1.15em;
+  margin: 2em 0;
+}
+
+.post-cards {
+  list-style: none;
+  margin: 0 0 2em;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5em;
+
+  a {
+    display: block;
+    color: inherit;
+    &:hover { text-decoration: none; h3 { text-decoration: underline; } }
+  }
+  img, .no-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background-color: darken($tr-beige, 10%);
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 0.5em;
+  }
+  h3 {
+    font-size: 1.1em;
+    margin: 0.2em 0 0;
+    color: $tr-link;
+  }
 }
 
 .video {

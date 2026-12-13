@@ -1,0 +1,16 @@
+{%- comment -%} Usage: include post-cards.html posts=some_posts {%- endcomment -%}
+<ul class="post-cards">
+  {%- for post in include.posts -%}
+  <li>
+    <a href="{{ post.url | relative_url }}">
+      {%- if post.image -%}
+      <img src="{{ post.image | relative_url }}" alt="" loading="lazy">
+      {%- else -%}
+      <span class="no-image"></span>
+      {%- endif -%}
+      <span class="post-meta">{{ post.date | date: "%d/%m/%Y" }}</span>
+      <h3>{{ post.title | escape }}</h3>
+    </a>
+  </li>
+  {%- endfor -%}
+</ul>

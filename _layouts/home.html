@@ -1,0 +1,17 @@
+---
+layout: default
+---
+<section class="hero" style="background-image: url('{{ page.cover | default: '/assets/images/cover.jpg' | relative_url }}');">
+  <div class="hero-text">
+    <h1>Percorsi di trail running</h1>
+    <p>(preferibilmente ad anello)</p>
+  </div>
+</section>
+
+<div class="home">
+  <div class="home-intro">{{ content }}</div>
+
+  <h2 class="post-list-heading">Novità</h2>
+  {%- assign latest = site.posts | slice: 0, 3 -%}
+  {%- include post-cards.html posts=latest -%}
+</div>
