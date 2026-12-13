@@ -3,4 +3,5 @@ layout: page
 ---
 {{ content }}
 
-{% include post-cards.html posts=site.categories[page.category] %}
+{% assign category_posts = site.categories[page.category] %}
+{% include post-cards.html posts=category_posts %}

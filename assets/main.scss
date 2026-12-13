@@ -126,7 +126,7 @@ a:hover { color: $tr-nav-hover; }
   img, .no-image {
     display: block;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: unquote("4 / 3");
     background-color: darken($tr-beige, 10%);
     object-fit: cover;
     border-radius: 6px;
