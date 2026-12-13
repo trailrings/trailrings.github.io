@@ -1,0 +1,32 @@
+title: Trail Rings
+description: Percorsi di trail running a due passi da Milano... e non solo
+lang: it
+url: "https://trailrings.github.io"
+baseurl: ""
+
+theme: minima
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+permalink: /:title/
+timezone: Europe/Rome
+show_excerpts: false
+
+include:
+  - _pages
+
+header_pages:
+  - _pages/lario.md
+  - _pages/valsassina.md
+  - _pages/orobie-bergamasche.md
+  - _pages/valtellina.md
+  - _pages/altro.md
+  - _pages/in-viaggio.md
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - tools/
+  - .idea/
